@@ -3,8 +3,8 @@ CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Werror
 PYTHON ?= python3
 API_DIR = ../mms-c-master
 INCLUDES = -I. -I$(API_DIR)
-COMMON = maze.c mms.c $(API_DIR)/API.c
-HEADERS = maze.h mms.h $(API_DIR)/API.h
+COMMON = maze.c mms.c task3_bfs.c $(API_DIR)/API.c
+HEADERS = maze.h mms.h task3_bfs.h $(API_DIR)/API.h
 
 .PHONY: all test clean
 all: task1_demo
