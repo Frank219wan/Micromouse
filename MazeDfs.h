@@ -10,7 +10,8 @@ typedef enum {
     MAZE_DFS_READY_FOR_BFS,
     MAZE_DFS_EXPLORED_ALL,
     MAZE_DFS_ACTION_FAILED,
-    MAZE_DFS_INVALID_STATE
+    MAZE_DFS_INVALID_STATE,
+    MAZE_DFS_MOVE_LIMIT
 } MazeDfsStatus;
 
 /* The stack is the active physical DFS path, not another robot position. */
@@ -30,6 +31,9 @@ typedef struct {
     Position packages[MAZE_DFS_CAPACITY];
     size_t package_count;
     size_t next_package;
+    size_t max_moves;
+    size_t moves; /* Acknowledged forward actions during DFS. */
+    size_t turns; /* Acknowledged 90-degree turns during DFS. */
     MazeDfsStatus status;
 } MazeDfs;
 

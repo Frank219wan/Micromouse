@@ -14,7 +14,7 @@ target_include_directories(task1_map PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
                                      ${CMAKE_CURRENT_SOURCE_DIR}/task1)
 
 # The only production entry point. No Task 1 demo or old starter main is linked.
-add_executable(micromouse Main.c MazeDfs.c)
+add_executable(micromouse Main.c MazeDfs.c Mission.c task1/task3_bfs.c)
 target_link_libraries(micromouse PRIVATE task1_map)
 
 if(BUILD_TESTING)
@@ -31,8 +31,15 @@ if(BUILD_TESTING)
                                  tests/test_maze_dfs.c)
     target_include_directories(test_maze_dfs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
                                            ${CMAKE_CURRENT_SOURCE_DIR}/task1)
+    add_executable(test_task3_bfs task1/task3_bfs.c task1/maze.c
+                                  tests/test_task3_bfs.c)
+    target_include_directories(test_task3_bfs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/task1)
+    add_executable(test_full_mission Mission.c MazeDfs.c task1/task3_bfs.c
+                                     task1/maze.c task1/mms.c tests/test_full_mission.c)
+    target_include_directories(test_full_mission PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                                 ${CMAKE_CURRENT_SOURCE_DIR}/task1)
     foreach(test_target test_maze test_motion test_task1_demo
-                        test_dfs_legacy test_maze_dfs)
+                        test_dfs_legacy test_maze_dfs test_task3_bfs test_full_mission)
         if(MSVC)
             target_compile_options(${test_target} PRIVATE /UNDEBUG)
         else()
@@ -42,6 +49,9 @@ if(BUILD_TESTING)
     add_test(NAME maze COMMAND test_maze)
     add_test(NAME dfs_legacy COMMAND test_dfs_legacy)
     add_test(NAME maze_dfs COMMAND test_maze_dfs)
+    add_test(NAME task3_bfs COMMAND test_task3_bfs)
+    add_test(NAME full_mission COMMAND test_full_mission)
+    set_tests_properties(full_mission PROPERTIES TIMEOUT 10)
     add_test(NAME protocol_task1 COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/task1/tests/test_protocol.py
         $<TARGET_FILE:test_task1_demo> $<TARGET_FILE:test_motion>)

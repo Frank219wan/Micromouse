@@ -6,21 +6,24 @@ ERA213 Data Structure Assignment
 - Member 2: DFS + Stack
 - Member 3: BFS + Queue
 
-## Task 1 + Task 2 local integration
+## Full mission integration
 
-This branch integrates the Task 1 `Maze` and MMS motion layer with Task 2 DFS. The only production entry point is `Main.c`; it stops after DFS and does not include Member 3's BFS or complete delivery.
+`Main.c` is the sole production entry point. `Mission.c` creates one `Maze`, runs DFS, and passes its map, ordered package progress, and cumulative action counts to BFS. Package pickup is currently virtual because the MMS starter API has no pickup command.
 
 ```sh
-clang -std=c11 -O2 -I. -Itask1 API.c task1/maze.c task1/mms.c MazeDfs.c Main.c -o micromouse
-./build-integration/test_maze_dfs
+clang -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -I. -Itask1 \
+  API.c task1/maze.c task1/mms.c task1/task3_bfs.c \
+  MazeDfs.c Mission.c Main.c -o micromouse
 ```
 
 In CLion, open this repository and build the `micromouse` target. For all tests, configure CMake and run CTest:
 
 ```sh
-cmake -S . -B build-integration
-cmake --build build-integration
-ctest --test-dir build-integration --output-on-failure
+cmake -S . -B build-full
+cmake --build build-full
+ctest --test-dir build-full --output-on-failure
 ```
 
-The original Task 2 DFS test implementation is retained under `tests/legacy/` only for regression testing. See [integration notes](docs/Task2.md) for source provenance, interfaces, simulator setup, and remaining work.
+In mms.app, use this repository as the mouse algorithm directory and the `clang` command above as Build Command. Run Command examples are `./micromouse`, `./micromouse 1 0 0 1`, and `./micromouse --max-moves 200 1 0 0 1`. Coordinate pairs are ordered packages. The move limit counts acknowledged forward moves across DFS and BFS. The program writes MMS commands only to stdout and prints its summary to stderr.
+
+See [full mission notes](docs/FullMission.md), [Task 1/2 integration notes](docs/Task2.md), and [Member 3's BFS notes](docs/TASK3_BFS.md). The old Task 2 implementation under `tests/legacy/` remains for regression tests only.
