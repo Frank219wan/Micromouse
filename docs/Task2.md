@@ -1,48 +1,34 @@
-# Task 2 DFS integration notes
+# Task 1 + Task 2 integration notes
 
-## Scope and current state
+## Provenance and branch scope
 
-`Main.c` preserves the left-wall starter. `DfsMain.c` is a separate executable for DFS exploration using the official C API. No Member 1 maze module or Member 3 BFS module was present when this branch was created. The 2D `DfsState.cells[x][y]` map in `Dfs.h` is an interim contract for Task 2 and must be reviewed with Member 1 before integration. `DfsMain.c` currently exits after DFS; it does not deliver packages or complete the mission.
+Member 1's private `task1-maze-representation` branch was inspected through an authenticated Safari session because Git HTTPS fetch had no configured credentials. The branch page identified commit `fe6f370bed9fe55e3a59ff53fb602c7f13e6cfad`. A branch ZIP was downloaded and its Task 1 `maze.c/h`, `mms.c/h`, demo, and original tests copied without editing their contents into `task1/`. Its enhanced `API.c/h` replaced the root starter API in this integration branch. The Task 1 `main.c` was copied as `task1/tests/demo_main.c` for the original protocol test only. No files on Member 1's branch, `main`, or `feature/dfs` were changed.
 
-The source template was copied from the locally downloaded `mms-c` tree. Its `Main.c` already renamed the conflicting `log()` function to `debugLog()`; that working change was retained. `API.c`, `API.h`, and the MIT `LICENSE` were copied unchanged.
+The old Task 2 `Dfs.c/h` live under `tests/legacy/`, and all 15 original tests are still compiled. They are not part of the production program. The old separate `DfsMain.c` is absent on this branch. The only production entry point is the root `Main.c`.
 
-## DFS behavior
+## Shared state and algorithm
 
-- Coordinates: `(0,0)` at the southwest corner; `x` increases east, `y` increases north. Start heading north. Goal `(15,15)`.
-- `DfsCell.edge[N,E,S,W]` is `DFS_UNKNOWN`, `DFS_OPEN`, or `DFS_WALL`. The map also stores `visited` per cell. Every observed edge is mirrored into its neighbor. Outer boundaries are walls.
-- `DfsStack` stores the active physical DFS path as coordinates. Capacity is 256 cells. `push`, `pop`, `peek`, and `isEmpty` reject overflow and underflow.
-- At each step, read front, left, and right sensors, update the map, and mark the current cell visited. Explore known open, unvisited neighbors in the fixed order north, east, south, west.
-- A dead end moves the robot to the parent cell first, including any needed 90 or 180 degree turn and a fresh front-wall check. Only after `API_moveForward()` acknowledges success are coordinates changed and the stack popped. A failed move sets `DFS_MOVE_FAILED` and retains the old coordinates and stack.
-- `dfs_init()` receives an ordered `DfsPoint` array. `next_package` advances only when the robot is physically on that package cell at the correct turn in the order. A later package visited early is not collected; a physical revisit can collect it. If DFS exhausts first, BFS must use the snapshot to revisit it.
-- `DFS_READY_FOR_BFS` means all packages were collected and `(15,15)` was visited. `DFS_EXPLORED_ALL` means every reachable cell was visited. Neither status means the final delivery is complete.
+- `Maze.cells[y][x]` is the sole map. `Maze.mouse`, `Maze.heading`, and `Cell.visited` are the sole robot pose and visit state. North increases `y`; east increases `x`; directions are `NORTH=0,EAST=1,SOUTH=2,WEST=3`. Edges are `UNKNOWN/OPEN/WALL`.
+- `MazeDfs` stores only a 256-cell active path stack, an ordered package array, `next_package`, a pointer to the shared `Maze`, and a status. It never writes `Maze.mouse`, `Maze.heading`, or `Cell.visited` directly.
+- Each DFS step calls `mms_sense()`, then `maze_neighbors(..., true)` for known open, unvisited neighbors in north/east/south/west order. Before movement it calls `maze_can_move()`, uses `mms_turn_left/right()` to face the neighbor, calls `mms_sense()` again to confirm the new front, and calls `mms_forward()`. The Task 1 motion layer updates pose and visited only after the simulator acknowledges the action.
+- On a dead end, the stack's parent is a physical destination. DFS turns, senses, and moves to the parent first; only then does it pop the child. Failed sensing, turning, or movement ends the run with `MAZE_DFS_ACTION_FAILED`. The stack and position are not advanced on a failed forward action.
+- Package collection is virtual. When processing a physical cell, `next_package` advances only if its coordinate matches the next ordered package. A later package visited early is not collected. If DFS later returns to that cell, it can then collect it. Otherwise `MAZE_DFS_EXPLORED_ALL` hands the remaining package coordinates to BFS.
+- `MAZE_DFS_READY_FOR_BFS` means all packages were collected and the drop cell `(15,15)` was physically visited. `MAZE_DFS_EXPLORED_ALL` means no unvisited reachable neighbor remains after backtracking to the root. These are exploration results, not mission completion; the mouse may still need BFS to revisit packages and reach the drop.
 
-## Interface questions for Member 1
+## Member 3 BFS handoff
 
-1. Confirm origin, axis direction, and `cells[x][y]` indexing, or provide conversion functions.
-2. Confirm direction numbering `N=0,E=1,S=2,W=3` and whether wall states are tri-state.
-3. Confirm how the map records bidirectional edges and distinguishes visited from discovered but unvisited cells.
-4. Agree on map ownership: either adapt `DfsState.cells` into Member 1's structure or replace this interim map with Member 1's API. Do not keep two authoritative maps.
-5. Define reset handling and how to handle a sensor reading that contradicts a previously traveled open edge.
+Read `dfs.maze` for `cells[y][x]`, `mouse`, `heading`, visited flags, and known open edges. Read `dfs.packages`, `dfs.package_count`, `dfs.next_package`, and `dfs.status` for mission progress. `maze_dfs_drop_discovered(&dfs)` queries the shared map; no second goal flag is maintained. BFS should call `maze_neighbors(..., false)` and maintain its own search visited/parent/distance arrays. It should route only through confirmed `OPEN` edges, visit remaining packages in order, and finally reach `(15,15)`. All physical moves should continue through Task 1's `mms_*` layer. No BFS implementation is included here.
 
-## Handoff for Member 3
+## Build and test
 
-After DFS stops, read `state.cells`, `state.position`, `state.direction`, `state.next_package`, `state.package_count`, `state.packages`, `state.drop_discovered`, and `state.status`. Use only `DFS_OPEN` edges; never route through `DFS_UNKNOWN`. `visited` identifies physically visited cells. If `next_package < package_count`, route to those package cells in order, physically collecting each on arrival. Then route to `(15,15)`. A package coordinate might have been visited earlier without being collected. No BFS code is included here.
+`CMakeLists.txt` builds the formal `micromouse` target from exactly one `Main.c` and one `API.c`. Test targets include Member 1's original map and protocol tests, the 15 old DFS regression checks, 11 new C11 integration checks using the real Task 1 maze and motion code with a virtual API, and three protocol scenarios against the formal executable. Compiler flags include C11 and `-Wall -Wextra -Wpedantic -Werror` on Clang/GNU. Run `ctest --test-dir build-integration --output-on-failure` after building.
 
-## Test evidence
+In `mms.app`, add a separate algorithm whose directory is this repository. Build command: `clang -std=c11 -O2 -I. -Itask1 API.c task1/maze.c task1/mms.c MazeDfs.c Main.c -o micromouse`. Run command: `./micromouse 1 2 3 4` for packages `(1,2)` then `(3,4)`; replace these with the round's ordered coordinates. Use `./micromouse` only for an exploration-only check. The program prints diagnostics to stderr, leaving stdout for the simulator protocol.
 
-`tests/test_dfs.c` is a C11 unit test using an in-memory sensor/movement mock. It checks stack bounds, start, open region, corridor, dead end and physical backtracking, forks, loop, repeated visits, boundaries, package order, early package revisit, DFS termination, failed forward/backtrack moves, and a deferred package for BFS handoff. Run with `./test-dfs` or CTest. A separate local protocol smoke test exercised `API.c` against a two-cell simulator stub.
+## Remaining decisions and limits
 
-An actual `mms.app` run used its 16x16 blank maze and the separate `ERA213 DFS Test` configuration. The simulator built and ran the DFS program to completion. Its run output was `DFS status=1 position=(15,15) heading=E packages=0/0`, with visited cells visibly colored. This confirms only the exploration-only path in a blank maze. Ordered packages, dead ends, and forks have unit-test evidence but have not yet been run in the actual app.
-
-## mms.app manual check
-
-1. Open `mms.app`. Choose a 16x16 maze. Add an algorithm with the `+` button.
-2. Directory: this repository directory. Build command: `clang -std=c11 -O2 API.c Dfs.c DfsMain.c -o micromouse-dfs`. Run command: `./micromouse-dfs 1 2 3 4` for packages `(1,2)` then `(3,4)`, or `./micromouse-dfs` for an exploration-only check. Replace sample coordinates with the round's actual ordered list.
-3. Run and inspect green visited cells and discovered walls. Try a dead end, a fork, and an early later-package visit. Review simulator stderr for the final DFS status, position, heading, and package count. Do not read the exit status as proof of delivery.
-4. Verify that the mouse makes no wall crossings, physically returns from a dead end, and stops at the prescribed DFS condition. Then connect Member 3's BFS for remaining package revisits and drop-off.
-
-`API.c` uses stdout exclusively for simulator commands; DFS diagnostics use stderr. The official mms API has no package-pick command, so collection here is virtual state only. The current program does not handle the simulator's reset button or a move budget; both need integration decisions before a tournament run.
-
-## Branch plan
-
-Local `setup/starter` contains the clean baseline commit. `feature/dfs` branches from it. The shared `main` has not been changed or merged. Once the team reviews the baseline, it can be integrated into `main` through the team's approved workflow, then the DFS branch can be reviewed separately. No remote branches or other members' files were created or changed by Task 2.
+- Member 3's BFS and final package delivery are not implemented. The formal program currently exits after DFS.
+- Member 1's enhanced API reports protocol errors and requires a full `ack` for moves and turns. An `mms_*` failure stops this run; reset recovery is not implemented.
+- The current virtual package array is supplied as ordered command-line pairs. Confirm with the lecturer whether competition setup will supply those arguments or require a source-level array for each round.
+- The move limit is not yet enforced. Actual `mms.app` testing of this integrated executable is still required; earlier actual simulator evidence applies to the pre-integration Task 2 executable only.
+- Because this is a private branch ZIP rather than an authenticated Git fetch, the local integration branch does not contain the Git object `fe6f370`. Recheck the source against the branch before any team review if Member 1 pushes another commit.
