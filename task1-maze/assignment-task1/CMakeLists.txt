@@ -10,7 +10,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 set(API_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../mms-c-master")
-add_library(task1_map STATIC maze.c mms.c "${API_DIR}/API.c")
+add_library(task1_map STATIC maze.c mms.c task3_bfs.c "${API_DIR}/API.c")
 target_include_directories(task1_map PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" "${API_DIR}")
 
 add_executable(task1_demo main.c demo.c)
