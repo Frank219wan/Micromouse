@@ -1,0 +1,16 @@
+# Local editor/build files
+.DS_Store
+.idea/
+cmake-build-*/
+build/
+__pycache__/
+*.pyc
+*.o
+*.dSYM/
+task1_demo
+task1_starter
+test_maze
+test_motion
+# Simulator and SDK are installed separately
+.tools/
+mms-main/
