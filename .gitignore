@@ -1,0 +1,19 @@
+# CLion and CMake
+.idea/
+cmake-build-*/
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Compiler output
+*.o
+*.d
+*.dSYM/
+micromouse
+micromouse-dfs
+test-dfs
+
+# macOS
+.DS_Store
