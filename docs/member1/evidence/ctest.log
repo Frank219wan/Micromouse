@@ -1,0 +1,207 @@
+Start testing: Nov 20 18:00 +08
+----------------------------------------------------------
+1/9 Testing: member1_input
+1/9 Test: member1_input
+Command: "/Users/alexwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/tests/test_package_input.py" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/micromouse"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"member1_input" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: 32 package input cases; order preserved; stdout clean
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"member1_input" end time: Nov 20 18:00 +08
+"member1_input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: member1_display
+2/9 Test: member1_display
+Command: "/Users/alexwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/tests/test_member1_display.py" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/micromouse"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"member1_display" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: blank-2 Mission status=1 complete=1 DFS status=1 DFS moves=509 BFS moves=29 total moves=538 DFS turns=62 BFS turns=3 total turns=65 packages=2/2 position=(15,15) heading=1 wall commands 4196
+PASS: dead-end-4 Mission status=1 complete=1 DFS status=2 DFS moves=62 BFS moves=32 total moves=94 DFS turns=7 BFS turns=5 total turns=12 packages=4/4 position=(15,15) heading=0 wall commands 632
+PASS: branching-6 Mission status=1 complete=1 DFS status=2 DFS moves=66 BFS moves=44 total moves=110 DFS turns=16 BFS turns=16 total turns=32 packages=6/6 position=(15,15) heading=0 wall commands 712
+PASS: loop-8 Mission status=1 complete=1 DFS status=2 DFS moves=64 BFS moves=60 total moves=124 DFS turns=10 BFS turns=10 total turns=20 packages=8/8 position=(15,15) heading=0 wall commands 760
+PASS: long-dead-end-10 Mission status=1 complete=1 DFS status=2 DFS moves=90 BFS moves=88 total moves=178 DFS turns=7 BFS turns=29 total turns=36 packages=10/10 position=(15,15) heading=0 wall commands 1080
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"member1_display" end time: Nov 20 18:00 +08
+"member1_display" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: maze
+3/9 Test: maze
+Command: "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_maze"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"maze" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: initialization, directions, symmetry, bounds, rollback, neighbors, movement
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"maze" end time: Nov 20 18:00 +08
+"maze" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: dfs_legacy
+4/9 Test: dfs_legacy
+Command: "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_dfs_legacy"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"dfs_legacy" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: stack capacity and underflow
+PASS: start initialization
+PASS: open area
+PASS: single corridor
+PASS: dead end and physical backtracking
+PASS: multiple forks
+PASS: loop
+PASS: repeat visit control
+PASS: boundary handling
+PASS: ordered packages
+PASS: later package revisit
+PASS: DFS termination
+PASS: failed move keeps position
+PASS: failed backtrack keeps stack and position
+PASS: deferred package for BFS handoff
+15 tests, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"dfs_legacy" end time: Nov 20 18:00 +08
+"dfs_legacy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/9 Testing: maze_dfs
+5/9 Test: maze_dfs
+Command: "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_maze_dfs"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"maze_dfs" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: integrated stack bounds
+PASS: one Maze and cells[y][x]
+PASS: open area, loop and no repeat
+PASS: corridor and physical backtracking
+PASS: fork
+PASS: ordered revisit
+PASS: deferred package BFS handoff
+PASS: DFS stopping condition
+PASS: failed forward keeps pose
+PASS: failed backtrack keeps stack
+PASS: failed turn or sensor
+11 integration checks, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"maze_dfs" end time: Nov 20 18:00 +08
+"maze_dfs" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: task3_bfs
+6/9 Test: task3_bfs
+Command: "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_task3_bfs"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"task3_bfs" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: start equals target
+PASS: single corridor
+PASS: shortest branch
+PASS: equal routes and loop
+PASS: unreachable and unknown walls
+PASS: visited unchanged
+PASS: full queue and path capacity
+PASS: out-of-bounds coordinates
+PASS: turn and move failures
+PASS: move limit
+10 BFS tests, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"task3_bfs" end time: Nov 20 18:00 +08
+"task3_bfs" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: full_mission
+7/9 Test: full_mission
+Command: "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_full_mission"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"full_mission" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: A ordered two packages
+PASS: B early later package not counted
+PASS: C BFS resumes missing package
+PASS: D packages complete without reachable drop
+PASS: E all packages collected at drop
+PASS: F no known route to package
+PASS: G move limit
+PASS: G BFS move limit
+PASS: H failed move and sensor
+PASS: H BFS move and sensor failure
+packages=2 DFS=70 moves/7 turns BFS=32 moves/5 turns total=102 moves/12 turns
+PASS: 2 packages
+packages=4 DFS=70 moves/7 turns BFS=40 moves/11 turns total=110 moves/18 turns
+PASS: 4 packages
+packages=6 DFS=70 moves/7 turns BFS=52 moves/17 turns total=122 moves/24 turns
+PASS: 6 packages
+packages=8 DFS=70 moves/7 turns BFS=68 moves/23 turns total=138 moves/30 turns
+PASS: 8 packages
+packages=10 DFS=70 moves/7 turns BFS=88 moves/29 turns total=158 moves/36 turns
+PASS: 10 packages
+15 mission tests, 0 failures
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"full_mission" end time: Nov 20 18:00 +08
+"full_mission" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: protocol_task1
+8/9 Test: protocol_task1
+Command: "/Users/alexwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/task1-maze/assignment-task1/tests/test_protocol.py" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_task1_demo" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/test_motion"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"protocol_task1" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: 21 protocol cases, including API errors and pose synchronization
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"protocol_task1" end time: Nov 20 18:00 +08
+"protocol_task1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: protocol_integration
+9/9 Test: protocol_integration
+Command: "/Users/alexwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/tests/test_integrated_protocol.py" "/Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1/micromouse"
+Directory: /Users/alexwu/Desktop/ERA213 data structrue/Micromouse-member1-20261120/build-member1
+"protocol_integration" start time: Nov 20 18:00 +08
+Output:
+----------------------------------------------------------
+PASS: 5 integrated protocol cases (ordered packages, deferred revisit, full delivery, move cap, crash)
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"protocol_integration" end time: Nov 20 18:00 +08
+"protocol_integration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 20 18:00 +08

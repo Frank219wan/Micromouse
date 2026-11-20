@@ -1,0 +1,297 @@
+[
+  {
+    "path": "CMakeLists.txt",
+    "status": "different",
+    "sha256": "f990b6744e2342c3ff42dec4e6025168ddbf0f6b370877ad284c4bc92fa764cc"
+  },
+  {
+    "path": "LICENSE",
+    "status": "identical",
+    "sha256": "e748b57dbc224bebcaff4b2acfb00e948f83f5a2fd113c4b1e433dbfe39dc1bc"
+  },
+  {
+    "path": "Main.c",
+    "status": "different",
+    "sha256": "1ff3f6e35e445eb31c749bad0f9e536ef33cb340a8b2de44bd424e2c3e3265fe"
+  },
+  {
+    "path": "MazeDfs.c",
+    "status": "identical",
+    "sha256": "1d67631b7302fa9f98372776d8a4ceced3d470505263ff0e4157fd1d5afd7599"
+  },
+  {
+    "path": "MazeDfs.h",
+    "status": "identical",
+    "sha256": "edb165af5b59b21eabe58f80f49590faa0e7cea02f8c5a7ee9459a64c8b06d9c"
+  },
+  {
+    "path": "Mission.c",
+    "status": "identical",
+    "sha256": "e5b9e797f7892e929c489e88c79c59a59a5f20e0d77a614a6fac44812bd0d14c"
+  },
+  {
+    "path": "Mission.h",
+    "status": "identical",
+    "sha256": "c98ee908c7bdaef1f42986527d5c12a817cc4256bdff104eaaa4eab52031dc41"
+  },
+  {
+    "path": "README.md",
+    "status": "identical",
+    "sha256": "3cb9c5f0c41e3e98d01f47702d06d271a1b2a7ef90fdfc3efc05be6c837b52c5"
+  },
+  {
+    "path": "docs/FullMission.md",
+    "status": "identical",
+    "sha256": "530ceb5519ad119cc371823288a72933b21e76e467c1402f8b148dc95fb3f972"
+  },
+  {
+    "path": "docs/Task2.md",
+    "status": "identical",
+    "sha256": "5adf93768388c79697bb6dba42e4d5445c3d6ce708676eb3d27018360fcdfe11"
+  },
+  {
+    "path": "task1-maze/CMakeLists.txt",
+    "status": "identical",
+    "sha256": "9be17c8cacb4731bbc15b8145f5ec70d3c8fad5b3f5ab48b951ad12bdaf0ea0d"
+  },
+  {
+    "path": "task1-maze/MMS_\u4f7f\u7528\u8bf4\u660e.md",
+    "status": "identical",
+    "sha256": "d1de83132d8b1d543588839b40d1a48081329577956af48838be5a8f4644c0e8"
+  },
+  {
+    "path": "task1-maze/README.md",
+    "status": "different",
+    "sha256": "75b207abbb1b7902daf33aca07696616dc980530c6142f4932ec31c98a143605"
+  },
+  {
+    "path": "task1-maze/Task1_\u63a5\u5165\u4e0e\u5b66\u4e60\u8bf4\u660e.md",
+    "status": "different",
+    "sha256": "cc7abdb741138c1aa5715551e952746589cebc43231f2fd70e6390b210d4c26d"
+  },
+  {
+    "path": "task1-maze/assignment-task1/CMakeLists.txt",
+    "status": "different",
+    "sha256": "d203bfa6152fd3884b97fe1afaca0340ab31a5da6a1083d5c2d2e986d8f1d353"
+  },
+  {
+    "path": "task1-maze/assignment-task1/Makefile",
+    "status": "different",
+    "sha256": "ee61cc98fab7b03594513cfb588d36a198871012be4e541cb05b3eeb6c35e7e9"
+  },
+  {
+    "path": "task1-maze/assignment-task1/README_\u4e2d\u6587.md",
+    "status": "identical",
+    "sha256": "3097f58e21519ce730a95ad870934353d3d3e2aa7aeff58ddc34a7aeeb142189"
+  },
+  {
+    "path": "task1-maze/assignment-task1/TASK3_BFS.md",
+    "status": "identical",
+    "sha256": "2e8f8fdc52e24194d76e7fa4962acb180de9cc7ab6798e58e8db5058434a18a3"
+  },
+  {
+    "path": "task1-maze/assignment-task1/demo.c",
+    "status": "identical",
+    "sha256": "233873a586fa2a62e7897fd318d836160516555adc054d701213beec8772c5d3"
+  },
+  {
+    "path": "task1-maze/assignment-task1/demo.h",
+    "status": "identical",
+    "sha256": "b729e01d1668708fb9b0c3d23fe1e6772ac0b975040291fd627c4d4343482801"
+  },
+  {
+    "path": "task1-maze/assignment-task1/main.c",
+    "status": "identical",
+    "sha256": "c4f16901aa90a3b25e3e6f4db5b1d0cd1de0a3b2055390f48748a0281ddc2f35"
+  },
+  {
+    "path": "task1-maze/assignment-task1/maze.c",
+    "status": "identical",
+    "sha256": "f4d416bac287f5d597100a65e1e4cf719b1bb20b88ceb9d11ea266b7a4adf2ac"
+  },
+  {
+    "path": "task1-maze/assignment-task1/maze.h",
+    "status": "identical",
+    "sha256": "907f0081937493149114e18cccf178fd18782c43707155fe65dbed7d6d639770"
+  },
+  {
+    "path": "task1-maze/assignment-task1/mms.c",
+    "status": "identical",
+    "sha256": "29f30cdc48454dad35dc7d2a0b7f661f8f4114cbe86e38636ce62e8f124ab34d"
+  },
+  {
+    "path": "task1-maze/assignment-task1/mms.h",
+    "status": "identical",
+    "sha256": "b7bce75531d860042ef6f466ee01c414f738ef679efda6596fb81ce71fc6de05"
+  },
+  {
+    "path": "task1-maze/assignment-task1/task1_demo",
+    "status": "nested-only",
+    "sha256": "a9eaf3e7382378e2bf0596ed42505a4074679b686e37acc925571e3fed0e2bbf"
+  },
+  {
+    "path": "task1-maze/assignment-task1/task3_bfs.c",
+    "status": "identical",
+    "sha256": "d52d6be69e626bf7859ccbdf3e2fec0d7ffac25ed007a498d95bb73a001521a0"
+  },
+  {
+    "path": "task1-maze/assignment-task1/task3_bfs.h",
+    "status": "identical",
+    "sha256": "9838a59e7ed551f9d4b113fd97d74ee951c81718d21ba75cb6028fa1e0549b01"
+  },
+  {
+    "path": "task1-maze/assignment-task1/test_maze",
+    "status": "nested-only",
+    "sha256": "9d497bfc9055a4fcbd90cbe1d58b147f10462a15c99fc12d25c504f25b9fbc17"
+  },
+  {
+    "path": "task1-maze/assignment-task1/test_motion",
+    "status": "nested-only",
+    "sha256": "ae53471aff0f42573ce3c5d0c9790600acedb5b781ecc82bdd42684590d0071c"
+  },
+  {
+    "path": "task1-maze/assignment-task1/tests/motion_driver.c",
+    "status": "identical",
+    "sha256": "f0569322b46f71db9e8e661fbefc78d244f7ebf5499306d88dc72615d05fdb19"
+  },
+  {
+    "path": "task1-maze/assignment-task1/tests/test_maze.c",
+    "status": "identical",
+    "sha256": "40906529f23c702b92bb1d2feb5357e8068aa16df196e5fe88cbca3d2ab855d7"
+  },
+  {
+    "path": "task1-maze/assignment-task1/tests/test_protocol.py",
+    "status": "identical",
+    "sha256": "178f1dc4a4fdce65bc84e1827661dab00777610d85b83e95fae9c7307ff14be5"
+  },
+  {
+    "path": "task1-maze/mms-c-master/API.c",
+    "status": "identical",
+    "sha256": "a7e0c8831bf4db469a21b19061c638fc4949435fb909a1c81b8cff113cfd72c1"
+  },
+  {
+    "path": "task1-maze/mms-c-master/API.h",
+    "status": "identical",
+    "sha256": "0a5736925779d232c7a30c6793c2d949ae87ea438654e7a45e0243337031be06"
+  },
+  {
+    "path": "task1-maze/mms-c-master/CMakeLists.txt",
+    "status": "identical",
+    "sha256": "82fa8b761ea6898309c948578bad4e1f78e1fd414855fdd3199a58895a607d9d"
+  },
+  {
+    "path": "task1-maze/mms-c-master/LICENSE",
+    "status": "identical",
+    "sha256": "e748b57dbc224bebcaff4b2acfb00e948f83f5a2fd113c4b1e433dbfe39dc1bc"
+  },
+  {
+    "path": "task1-maze/mms-c-master/Main.c",
+    "status": "identical",
+    "sha256": "d1b94f4c6400de49e9ddeaac8d8071229dc02cdbcbfb4598f4c0c1bda1301dbd"
+  },
+  {
+    "path": "task1-maze/mms-c-master/Makefile",
+    "status": "identical",
+    "sha256": "10436e3b303668febf703bf1ee5c9fc0c6f098ba84d81c0c6d2e0adab07dfea5"
+  },
+  {
+    "path": "task1-maze/mms-c-master/README.md",
+    "status": "identical",
+    "sha256": "6214c19510aee464fd00a6a9414dff5cc0227326a22c9b1a14bcd53ebab118c7"
+  },
+  {
+    "path": "task1-maze/mms-c-master/config-linux.png",
+    "status": "identical",
+    "sha256": "bfc3be33b6bb5bf1f4c8c24971f44911877dfb8c6a9ba1e63a2a3dc632584c95"
+  },
+  {
+    "path": "task1-maze/mms-c-master/config-windows.png",
+    "status": "identical",
+    "sha256": "b81b56b9c424c6f568d10e68af0311ff6b7f4c86049f7016b4230ca875368360"
+  },
+  {
+    "path": "task1-maze/mms-c-master/original/API.c",
+    "status": "identical",
+    "sha256": "04a07acac76d1d03fc712e8fc94770a254cfbcd689d51bd44f459e07620b8e49"
+  },
+  {
+    "path": "task1-maze/mms-c-master/original/API.h",
+    "status": "identical",
+    "sha256": "d7cc6b905705cd726ea519371770528a0a7e1117fc4182c4a1f3e2803313b78a"
+  },
+  {
+    "path": "task1-maze/mms-c-master/original/LICENSE",
+    "status": "identical",
+    "sha256": "e748b57dbc224bebcaff4b2acfb00e948f83f5a2fd113c4b1e433dbfe39dc1bc"
+  },
+  {
+    "path": "task1-maze/mms-c-master/original/Main.c",
+    "status": "identical",
+    "sha256": "4a9021cf640ab5150776e3b8290a3f04bc5313b4cd9985cd30a6eac50164ebcd"
+  },
+  {
+    "path": "task1-maze/mms-c-master/original/README.md",
+    "status": "identical",
+    "sha256": "5339a19ab7c2eece809ea2a36b19be48694c97221f052273ca35e9862983769e"
+  },
+  {
+    "path": "tests/legacy/Dfs.c",
+    "status": "identical",
+    "sha256": "525fc5a775d5ee90c9b79daa0a5d121a30b84fbe2a24e04ea4cf51a2b32b7b49"
+  },
+  {
+    "path": "tests/legacy/Dfs.h",
+    "status": "identical",
+    "sha256": "3f54fc7e7f4e31ef2c52e297d136c6905bf81bbd2dbe73918a8a16b4b804fa86"
+  },
+  {
+    "path": "tests/mazes/branching.num",
+    "status": "identical",
+    "sha256": "579ca97984c21c92b2410102b970fcd91b8111d935957578d92265792ad0ecd0"
+  },
+  {
+    "path": "tests/mazes/dead-end.num",
+    "status": "identical",
+    "sha256": "7b90c04a0f6f122e4145d385cbc732bf385d52f3a9271326e74079b6c8ccc056"
+  },
+  {
+    "path": "tests/mazes/generate.py",
+    "status": "identical",
+    "sha256": "7ff3df8de7d21f6a183e3b451be4ed8fed41eab440c12c48f840f51c4ddf8afe"
+  },
+  {
+    "path": "tests/mazes/long-dead-end.num",
+    "status": "identical",
+    "sha256": "989ec8b5ddfe2fd9d6ecb0864ea49e159df8787e991f0423493bf889b8e31fd0"
+  },
+  {
+    "path": "tests/mazes/loop.num",
+    "status": "identical",
+    "sha256": "ed9ff5c7e734bc73dc4f3ad23945aaee91a73248ee75fc006c6f59b720e53b8f"
+  },
+  {
+    "path": "tests/test_dfs.c",
+    "status": "identical",
+    "sha256": "73521081adbd2a251fa4015f6a1b1550b9c24da83169065d3837d15007a1e402"
+  },
+  {
+    "path": "tests/test_full_mission.c",
+    "status": "identical",
+    "sha256": "e2390888d3aaaad3371414c341b864af2715889714dd32ac45caabf953dc009c"
+  },
+  {
+    "path": "tests/test_integrated_protocol.py",
+    "status": "identical",
+    "sha256": "5386b22f03c6e0fd3adc5268de4ee6378af629f2f79b5cbd25cf0fcf54b50f75"
+  },
+  {
+    "path": "tests/test_maze_dfs.c",
+    "status": "identical",
+    "sha256": "265865c07f1d69d60a52ba658b00d041a7225718452cfc23ef02c0cf3a02f7b1"
+  },
+  {
+    "path": "tests/test_task3_bfs.c",
+    "status": "identical",
+    "sha256": "1f75465acb84b74c01090c0bd2b1f27c7f5fa67f13e68cba6a7965eae1c573d9"
+  }
+]

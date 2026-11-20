@@ -17,7 +17,7 @@ target_include_directories(task1_map PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
                                      ${TASK1_DIR} ${API_DIR})
 
 # The only production entry point. No Task 1 demo or old starter main is linked.
-add_executable(micromouse Main.c MazeDfs.c Mission.c ${TASK1_DIR}/task3_bfs.c)
+add_executable(micromouse Main.c PackageInput.c MazeDfs.c Mission.c ${TASK1_DIR}/task3_bfs.c)
 target_link_libraries(micromouse PRIVATE task1_map)
 
 if(BUILD_TESTING)
@@ -51,6 +51,12 @@ if(BUILD_TESTING)
             target_compile_options(${test_target} PRIVATE -UNDEBUG)
         endif()
     endforeach()
+    add_test(NAME member1_input COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_package_input.py
+        $<TARGET_FILE:micromouse>)
+    add_test(NAME member1_display COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_member1_display.py
+        $<TARGET_FILE:micromouse>)
     add_test(NAME maze COMMAND test_maze)
     add_test(NAME dfs_legacy COMMAND test_dfs_legacy)
     add_test(NAME maze_dfs COMMAND test_maze_dfs)
