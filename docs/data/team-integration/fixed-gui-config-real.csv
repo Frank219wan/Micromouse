@@ -1,0 +1,16 @@
+maze,packages,algorithm,complete,collected,dfs_moves,bfs_moves,total_moves,dfs_turns,bfs_turns,total_turns,final_x,final_y,mms_total_distance,mms_total_turns,gui_verified
+blank,2,original,1,2,509,29,538,62,3,65,15,15,1076,65,1
+blank,2,current_dynamic,1,2,28,4,32,1,4,5,15,15,64,5,1
+blank,2,integrated_dynamic,1,2,28,4,32,1,4,5,15,15,64,5,1
+branching,6,original,1,6,66,44,110,16,16,32,15,15,220,32,1
+branching,6,current_dynamic,1,6,27,19,46,2,16,18,15,15,92,18,1
+branching,6,integrated_dynamic,1,6,27,19,46,2,16,18,15,15,92,18,1
+long-dead-end,10,original,1,10,90,88,178,7,29,36,15,15,356,36,1
+long-dead-end,10,current_dynamic,1,10,44,66,110,3,29,32,15,15,220,32,1
+long-dead-end,10,integrated_dynamic,1,10,44,66,110,3,29,32,15,15,220,32,1
+complex-branches,8,original,1,8,172,82,254,33,23,56,15,15,508,56,1
+complex-branches,8,current_dynamic,1,8,141,85,226,30,24,54,15,15,452,54,1
+complex-branches,8,integrated_dynamic,1,8,141,85,226,30,24,54,15,15,452,54,1
+random-71008,2,original,1,2,146,4,150,93,2,95,15,15,300,95,1
+random-71008,2,current_dynamic,1,2,430,22,452,300,11,311,15,15,904,311,1
+random-71008,2,integrated_dynamic,1,2,430,22,452,300,11,311,15,15,904,311,1

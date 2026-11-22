@@ -1,0 +1,157 @@
+[
+  {
+    "name": "blank-2",
+    "maze": "tests/mazes/blank.num",
+    "packages": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "file": "examples/member1/blank-2.txt"
+  },
+  {
+    "name": "dead-end-4",
+    "maze": "tests/mazes/dead-end.num",
+    "packages": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "file": "examples/member1/dead-end-4.txt"
+  },
+  {
+    "name": "branching-6",
+    "maze": "tests/mazes/branching.num",
+    "packages": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        15,
+        1
+      ]
+    ],
+    "file": "examples/member1/branching-6.txt"
+  },
+  {
+    "name": "loop-8",
+    "maze": "tests/mazes/loop.num",
+    "packages": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "file": "examples/member1/loop-8.txt"
+  },
+  {
+    "name": "long-dead-end-10",
+    "maze": "tests/mazes/long-dead-end.num",
+    "packages": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "file": "examples/member1/long-dead-end-10.txt"
+  }
+]

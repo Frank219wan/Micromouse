@@ -1,0 +1,7 @@
+# Ordered packages: x y, one package per line
+1 1
+0 2
+4 2
+0 1
+10 2
+15 1

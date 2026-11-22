@@ -11,7 +11,8 @@ typedef enum {
     MAZE_DFS_EXPLORED_ALL,
     MAZE_DFS_ACTION_FAILED,
     MAZE_DFS_INVALID_STATE,
-    MAZE_DFS_MOVE_LIMIT
+    MAZE_DFS_MOVE_LIMIT,
+    MAZE_DFS_LOCAL_EXHAUSTED
 } MazeDfsStatus;
 
 /* The stack is the active physical DFS path, not another robot position. */

@@ -17,11 +17,38 @@ target_include_directories(task1_map PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
                                      ${TASK1_DIR} ${API_DIR})
 
 # The only production entry point. No Task 1 demo or old starter main is linked.
-add_executable(micromouse Main.c MazeDfs.c Mission.c ${TASK1_DIR}/task3_bfs.c)
+add_executable(micromouse Main.c PackageInput.c MazeDfs.c Mission.c ${TASK1_DIR}/task3_bfs.c)
+target_compile_definitions(micromouse PRIVATE MAZE_DFS_STRATEGY=1 MISSION_DYNAMIC=1)
 target_link_libraries(micromouse PRIVATE task1_map)
 
 if(BUILD_TESTING)
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    add_executable(experiment_dynamic tests/dfs_experiment_driver.c
+        Mission.c MazeDfs.c ${TASK1_DIR}/task3_bfs.c
+        ${TASK1_DIR}/maze.c ${TASK1_DIR}/mms.c)
+    target_include_directories(experiment_dynamic PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR} ${TASK1_DIR} ${API_DIR})
+    target_compile_options(experiment_dynamic PRIVATE -UNDEBUG)
+    target_compile_definitions(experiment_dynamic PRIVATE
+        MAZE_DFS_STRATEGY=1 MISSION_DYNAMIC=1 EXPERIMENT_DIAGNOSTICS=1)
+    add_executable(experiment_original tests/dfs_experiment_driver.c
+        Mission.c MazeDfs.c ${TASK1_DIR}/task3_bfs.c
+        ${TASK1_DIR}/maze.c ${TASK1_DIR}/mms.c)
+    target_include_directories(experiment_original PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR} ${TASK1_DIR} ${API_DIR})
+    target_compile_options(experiment_original PRIVATE -UNDEBUG)
+    target_compile_definitions(experiment_original PRIVATE EXPERIMENT_DIAGNOSTICS=1)
+    add_test(NAME original_choice COMMAND experiment_original --self-test)
+    add_test(NAME dynamic_choice COMMAND experiment_dynamic --self-test)
+    add_test(NAME dynamic_failures COMMAND experiment_dynamic --mission-self-test)
+    add_test(NAME dynamic_reachability COMMAND experiment_dynamic --reachability-audit)
+    add_test(NAME dynamic_multiswitch
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_dynamic_multiswitch.py
+            $<TARGET_FILE:experiment_dynamic> ${CMAKE_CURRENT_SOURCE_DIR}/tests/mazes)
+    add_test(NAME branching_package_configuration
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_branching_configuration.py
+            $<TARGET_FILE:experiment_original> $<TARGET_FILE:experiment_dynamic>
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/mazes/branching.num)
     add_executable(test_maze ${TASK1_DIR}/tests/test_maze.c)
     target_link_libraries(test_maze PRIVATE task1_map)
     add_executable(test_motion ${TASK1_DIR}/tests/motion_driver.c)
@@ -38,6 +65,12 @@ if(BUILD_TESTING)
                                   tests/test_task3_bfs.c)
     target_include_directories(test_task3_bfs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
                                               ${TASK1_DIR} ${API_DIR})
+    add_executable(test_bfs_oracle ${TASK1_DIR}/task3_bfs.c ${TASK1_DIR}/maze.c
+                                   tests/test_bfs_oracle.c)
+    target_include_directories(test_bfs_oracle PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                                ${TASK1_DIR} ${API_DIR})
+    target_compile_options(test_bfs_oracle PRIVATE -UNDEBUG)
+    add_test(NAME bfs_oracle COMMAND test_bfs_oracle)
     add_executable(test_full_mission Mission.c MazeDfs.c ${TASK1_DIR}/task3_bfs.c
                                      ${TASK1_DIR}/maze.c ${TASK1_DIR}/mms.c
                                      tests/test_full_mission.c)
@@ -51,6 +84,12 @@ if(BUILD_TESTING)
             target_compile_options(${test_target} PRIVATE -UNDEBUG)
         endif()
     endforeach()
+    add_test(NAME member1_input COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_package_input.py
+        $<TARGET_FILE:micromouse>)
+    add_test(NAME member1_display COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_member1_display.py
+        $<TARGET_FILE:micromouse>)
     add_test(NAME maze COMMAND test_maze)
     add_test(NAME dfs_legacy COMMAND test_dfs_legacy)
     add_test(NAME maze_dfs COMMAND test_maze_dfs)
