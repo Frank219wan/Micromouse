@@ -1,0 +1,22 @@
+[
+  {
+    "name": "blank-2",
+    "summary": "Mission status=1 complete=1 DFS status=1 DFS moves=509 BFS moves=29 total moves=538 DFS turns=62 BFS turns=3 total turns=65 packages=2/2 position=(15,15) heading=1"
+  },
+  {
+    "name": "dead-end-4",
+    "summary": "Mission status=1 complete=1 DFS status=2 DFS moves=62 BFS moves=32 total moves=94 DFS turns=7 BFS turns=5 total turns=12 packages=4/4 position=(15,15) heading=0"
+  },
+  {
+    "name": "branching-6",
+    "summary": "Mission status=1 complete=1 DFS status=2 DFS moves=66 BFS moves=44 total moves=110 DFS turns=16 BFS turns=16 total turns=32 packages=6/6 position=(15,15) heading=0"
+  },
+  {
+    "name": "loop-8",
+    "summary": "Mission status=1 complete=1 DFS status=2 DFS moves=64 BFS moves=60 total moves=124 DFS turns=10 BFS turns=10 total turns=20 packages=8/8 position=(15,15) heading=0"
+  },
+  {
+    "name": "long-dead-end-10",
+    "summary": "Mission status=1 complete=1 DFS status=2 DFS moves=90 BFS moves=88 total moves=178 DFS turns=7 BFS turns=29 total turns=36 packages=10/10 position=(15,15) heading=0"
+  }
+]

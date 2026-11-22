@@ -18,6 +18,14 @@ typedef struct {
     MazeDfs dfs;
     Task3Mission delivery; /* Initialized from DFS only at handoff. */
     bool delivery_started;
+    bool dynamic_mode;
+    size_t dynamic_dfs_moves;
+    size_t dynamic_dfs_turns;
+    size_t dynamic_bfs_moves;
+    size_t dynamic_bfs_turns;
+    size_t dynamic_bfs_routes;
+    size_t dynamic_dfs_restarts;
+    Task3Status last_bfs_status; /* Preserves the precise Task 3 failure cause. */
     MissionStatus status;
 } MissionState;
 

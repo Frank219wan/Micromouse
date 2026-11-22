@@ -1,7 +1,38 @@
 #include "MazeDfs.h"
 #include "mms.h"
 
+#include <stdlib.h>
 #include <string.h>
+
+/* These definitions affect only the choice among already known OPEN neighbors. */
+#ifndef MAZE_DFS_STRATEGY
+#define MAZE_DFS_STRATEGY 0
+#endif
+#if MAZE_DFS_STRATEGY < 0 || MAZE_DFS_STRATEGY > 1
+#error Invalid MAZE_DFS_STRATEGY
+#endif
+
+#if MAZE_DFS_STRATEGY != 0
+static Position choose_neighbor(const MazeDfs *dfs, const Position neighbors[4],
+                                size_t count) {
+    Position original = neighbors[0];
+    if (count < 2) return original;
+    Position target = dfs->next_package < dfs->package_count
+        ? dfs->packages[dfs->next_package]
+        : (Position){MAZE_SIZE - 1, MAZE_SIZE - 1};
+    Position best_choice = original;
+    int best = abs(original.x - target.x) + abs(original.y - target.y);
+    for (size_t i = 1; i < count; ++i) {
+        int distance = abs(neighbors[i].x - target.x) +
+                       abs(neighbors[i].y - target.y);
+        if (distance < best) {
+            best = distance;
+            best_choice = neighbors[i];
+        }
+    }
+    return best_choice;
+}
+#endif
 
 bool maze_dfs_stack_push(MazeDfsStack *stack, Position position) {
     if (stack == NULL || stack->size >= MAZE_DFS_CAPACITY) return false;
@@ -122,13 +153,22 @@ MazeDfsStatus maze_dfs_step(MazeDfs *dfs) {
         if (dfs->path.size >= MAZE_DFS_CAPACITY)
             return dfs->status = MAZE_DFS_INVALID_STATE;
         Position next = neighbors[0]; /* Member 1 orders N, E, S, W. */
+#if MAZE_DFS_STRATEGY != 0
+        next = choose_neighbor(dfs, neighbors, count);
+#endif
         if (!move_to(dfs, next)) return dfs->status = MAZE_DFS_ACTION_FAILED;
         if (!maze_dfs_stack_push(&dfs->path, next))
             return dfs->status = MAZE_DFS_INVALID_STATE;
         return dfs->status;
     }
 
-    if (dfs->path.size == 1) return dfs->status = MAZE_DFS_EXPLORED_ALL;
+    if (dfs->path.size == 1) {
+#if defined(MISSION_DYNAMIC) && MISSION_DYNAMIC
+        return dfs->status = MAZE_DFS_LOCAL_EXHAUSTED;
+#else
+        return dfs->status = MAZE_DFS_EXPLORED_ALL;
+#endif
+    }
     if (dfs->moves >= dfs->max_moves)
         return dfs->status = MAZE_DFS_MOVE_LIMIT;
     Position parent = dfs->path.items[dfs->path.size - 2];

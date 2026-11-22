@@ -82,29 +82,29 @@ path += [((x, 15), (x + 1, 15)) for x in range(15)]
 code, position, moves, output = run_case(
     exe, ["0", "1", "15", "15"], edges(*path))
 assert (code, position, moves) == (0, (15, 15), 30), output
-assert "Mission status=1 complete=1 DFS status=1" in output, output
-assert "packages=2/2" in output and "total moves=30" in output, output
+assert "Mission status=1 complete=1 DFS status=0" in output, output
+assert "packages=2/2" in output and "DFS moves=28 BFS moves=2 total moves=30" in output, output
 
 fork = edges(((0, 0), (0, 1)), ((0, 0), (1, 0)))
 code, position, moves, output = run_case(
     exe, ["1", "0", "0", "1"], fork)
-assert (code, position, moves) == (1, (0, 1), 5), output
+assert (code, position, moves) == (1, (0, 1), 3), output
 assert "Mission status=5 complete=0 DFS status=2" in output, output
-assert "packages=2/2" in output and "DFS moves=4 BFS moves=1" in output, output
+assert "packages=2/2" in output and "DFS moves=0 BFS moves=3 total moves=3" in output, output
 
 deferred_path = [((0, 0), (0, 1))]
 deferred_path += [((x, 0), (x + 1, 0)) for x in range(15)]
 deferred_path += [((15, y), (15, y + 1)) for y in range(15)]
 code, position, moves, output = run_case(
     exe, ["1", "0", "0", "1"], edges(*deferred_path))
-assert (code, position, moves) == (0, (15, 15), 94), output
-assert "DFS status=2" in output and "packages=2/2" in output, output
-assert "DFS moves=62 BFS moves=32 total moves=94" in output, output
+assert (code, position, moves) == (0, (15, 15), 34), output
+assert "DFS status=0" in output and "packages=2/2" in output, output
+assert "DFS moves=28 BFS moves=6 total moves=34" in output, output
 
 code, position, moves, output = run_case(
     exe, ["--max-moves", "3", "15", "15"], edges(*path))
 assert (code, position, moves) == (1, (0, 3), 3), output
-assert "Mission status=4 complete=0 DFS status=5" in output, output
+assert "Mission status=4 complete=0 DFS status=0" in output, output
 assert "DFS moves=3 BFS moves=0 total moves=3" in output, output
 
 code, position, moves, output = run_case(
