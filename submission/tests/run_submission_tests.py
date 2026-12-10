@@ -185,6 +185,7 @@ def main():
     parser.add_argument("--mazes", default=os.path.join(HERE, "..", "..", "tests", "mazes"))
     parser.add_argument("--seeds", type=int, default=50)
     parser.add_argument("--cc", default="gcc")
+    parser.add_argument("--csv", help="write one row per reference case to this file")
     parser.add_argument("--guided", action="store_true",
                         help="test the optional DFS_TARGET_GUIDED=1 variant")
     args = parser.parse_args()
@@ -215,6 +216,24 @@ def main():
 
             with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
                 results = list(pool.map(check, jobs))
+            if args.csv:
+                with open(args.csv, "w", newline="") as handle:
+                    out = csv.writer(handle)
+                    out.writerow(["maze", "package_count", "packages", "complete",
+                                  "moves", "turns", "dfs_stop", "dfs_moves",
+                                  "dfs_turns", "reference_moves", "reference_turns",
+                                  "match"])
+                    for job, (msg, res) in zip(jobs, results):
+                        name, count, _, packages, row = job
+                        pk = "|".join(f"{x}:{y}" for x, y in packages)
+                        if res is None:
+                            out.writerow([name, count, pk, "", "", "", "", "", "",
+                                          row["total_moves"], row["total_turns"], 0])
+                            continue
+                        out.writerow([name, count, pk, int(res["complete"]), res["moves"],
+                                      res["turns"], res["dfs_stop"], res["dfs_moves"],
+                                      res["dfs_turns"], row["total_moves"],
+                                      row["total_turns"], int(msg is None)])
             bad = [msg for msg, _ in results if msg]
             ok = [res for msg, res in results if not msg]
             for msg in bad[:20]:

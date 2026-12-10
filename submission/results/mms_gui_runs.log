@@ -1,0 +1,74 @@
+# Real mms GUI runs (macOS), maze: mms built-in example5, program: submission/Main.c
+# Rounds 1-4 (report R1-R4) use copies of Main.c that differ only in PACKAGES[]; stderr captured by run.sh.
+=== ROUND 1 ===
+Package 1: (11,11).
+Package 2: (13,14).
+Drop-off: (15,15).
+Collected package 1 at (11,11) after 358 moves.
+Collected package 2 at (13,14) after 363 moves.
+DFS stop: Condition A (all 2 packages collected, drop-off discovered) after 363 moves, 249 turns.
+BFS phase starts at (13,14); collected 2/2.
+Mission complete; collected=2/2; delivered=2; position=(15,15); heading=1; distance_to_drop=0; moves=368; turns=253.
+=== ROUND 2 ===
+Package 1: (15,1).
+Package 2: (6,9).
+Package 3: (9,2).
+Package 4: (3,6).
+Package 5: (12,1).
+Package 6: (5,10).
+Drop-off: (15,15).
+Collected package 1 at (15,1) after 178 moves.
+Collected package 2 at (6,9) after 415 moves.
+DFS stop: Condition B (all reachable cells explored) after 510 moves, 356 turns; collected 2/6.
+BFS phase starts at (0,0); collected 2/6.
+Collected package 3 at (9,2) after 541 moves.
+Collected package 4 at (3,6) after 591 moves.
+Collected package 5 at (12,1) after 649 moves.
+Collected package 6 at (5,10) after 719 moves.
+Mission complete; collected=6/6; delivered=6; position=(15,15); heading=1; distance_to_drop=0; moves=762; turns=505.
+=== ROUND 3 ===
+Package 1: (12,11).
+Package 2: (4,7).
+Package 3: (10,10).
+Package 4: (6,4).
+Package 5: (10,0).
+Package 6: (7,7).
+Package 7: (2,8).
+Package 8: (12,12).
+Drop-off: (15,15).
+Collected package 1 at (12,11) after 359 moves.
+Collected package 2 at (4,7) after 471 moves.
+DFS stop: Condition B (all reachable cells explored) after 510 moves, 356 turns; collected 2/8.
+BFS phase starts at (0,0); collected 2/8.
+Collected package 3 at (10,10) after 600 moves.
+Collected package 4 at (6,4) after 674 moves.
+Collected package 5 at (10,0) after 712 moves.
+Collected package 6 at (7,7) after 786 moves.
+Collected package 7 at (2,8) after 852 moves.
+Collected package 8 at (12,12) after 906 moves.
+Mission complete; collected=8/8; delivered=8; position=(15,15); heading=1; distance_to_drop=0; moves=912; turns=595.
+=== ROUND 4 ===
+Package 1: (1,0).
+Package 2: (6,11).
+Package 3: (15,2).
+Package 4: (9,10).
+Package 5: (11,6).
+Package 6: (1,9).
+Package 7: (4,5).
+Package 8: (15,12).
+Package 9: (15,10).
+Package 10: (0,10).
+Drop-off: (15,15).
+Collected package 1 at (1,0) after 229 moves.
+Collected package 2 at (6,11) after 421 moves.
+DFS stop: Condition B (all reachable cells explored) after 510 moves, 356 turns; collected 2/10.
+BFS phase starts at (0,0); collected 2/10.
+Collected package 3 at (15,2) after 569 moves.
+Collected package 4 at (9,10) after 607 moves.
+Collected package 5 at (11,6) after 633 moves.
+Collected package 6 at (1,9) after 700 moves.
+Collected package 7 at (4,5) after 711 moves.
+Collected package 8 at (15,12) after 775 moves.
+Collected package 9 at (15,10) after 777 moves.
+Collected package 10 at (0,10) after 834 moves.
+Mission complete; collected=10/10; delivered=10; position=(15,15); heading=1; distance_to_drop=0; moves=884; turns=569.

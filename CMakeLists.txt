@@ -16,7 +16,11 @@ add_library(task1_map STATIC ${TASK1_DIR}/maze.c ${TASK1_DIR}/mms.c ${API_DIR}/A
 target_include_directories(task1_map PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
                                      ${TASK1_DIR} ${API_DIR})
 
-# The only production entry point. No Task 1 demo or old starter main is linked.
+# Historical multi-file entry point, kept for the team's module tests.
+# NOTE: this target uses deprecated dynamic DFS/BFS switching (MISSION_DYNAMIC=1),
+# which the lecturer does not allow. The official competition submission is the
+# single file submission/Main.c (strict two-phase DFS -> BFS); see README.md.
+# No Task 1 demo or old starter main is linked.
 add_executable(micromouse Main.c PackageInput.c MazeDfs.c Mission.c ${TASK1_DIR}/task3_bfs.c)
 target_compile_definitions(micromouse PRIVATE MAZE_DFS_STRATEGY=1 MISSION_DYNAMIC=1)
 target_link_libraries(micromouse PRIVATE task1_map)
