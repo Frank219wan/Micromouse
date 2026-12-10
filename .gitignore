@@ -17,3 +17,4 @@ test-dfs
 
 # macOS
 .DS_Store
+__pycache__/

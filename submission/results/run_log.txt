@@ -1,0 +1,13 @@
+PASS edge: package at start: complete=True moves=30 turns=1 stop=A
+PASS edge: duplicates: complete=True moves=540 turns=65 stop=B
+PASS edge: start duplicates: complete=True moves=30 turns=1 stop=A
+PASS edge: ten packages: complete=True moves=672 turns=79 stop=B
+PASS edge: out of order on corridor: complete=True moves=76 turns=7 stop=A
+PASS edge: package at drop: complete=True moves=80 turns=7 stop=A
+PASS edge: template packages blank: complete=True moves=546 turns=68 stop=B
+PASS edge: unreachable package: complete=False moves=60 turns=4 stop=B
+PASS edge: unreachable drop: complete=False moves=30 turns=2 stop=B
+PASS edge: single package corridor: complete=True moves=30 turns=1 stop=A
+PASS edge: Condition A early stop: moves=30 turns=1
+PASS reference: 940/940 cases identical to strict repo build; complete=940; mean moves=545.9; mean turns=366.5; max moves=824; Condition A stops=225, B stops=715
+ALL PASS
