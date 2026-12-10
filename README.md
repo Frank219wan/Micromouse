@@ -6,9 +6,35 @@ ERA213 Data Structure Assignment
 - Member 2: DFS + Stack
 - Member 3: BFS + Queue
 
-## Full mission integration
+## Official submission: strict two-phase `submission/Main.c`
 
-`Main.c` is the sole production entry point. `PackageInput.c` validates ordered package coordinates before MMS starts. `Mission.c` creates one `Maze` and dynamically switches between DFS with an explicit Stack and BFS with a Queue, preserving package progress and cumulative action counts. The canonical Maze, MMS motion layer, and BFS are in `task1-maze/assignment-task1/`; the simulator API is in `task1-maze/mms-c-master/`. Package pickup is recorded internally as confirmed by the instructor.
+The version we submit is the single file [`submission/Main.c`](submission/Main.c). It was built from the course template `Main_PickDrop_Template_Student.c` and follows the lecturer's strict two-phase rule:
+
+1. **DFS phase** (explicit Stack, Visited flags, physical backtracking). DFS stops only when one of these holds:
+   - **Condition A:** every package has been collected in array order and the drop-off (15,15) has been discovered.
+   - **Condition B:** every reachable cell has been explored.
+2. **BFS phase** (FIFO Queue, fewest moves, then fewest turns) over known-OPEN edges only. The program never goes back to DFS.
+
+Package coordinates come only from the `PACKAGES[]` array at the top of the file. The lecturer edits that array for each round. The program uses only the original mms-c `API.h`, writes simulator commands to stdout and writes its log and result line to stderr.
+
+Build it in mms with the original mms-c `API.c`/`API.h` placed next to `Main.c`:
+
+```sh
+clang -std=c11 Main.c API.c -o strict_main   # Run Command: ./strict_main
+```
+
+Tests and raw results:
+
+```sh
+python3 submission/tests/run_submission_tests.py --api task1-maze/mms-c-master/original \
+  --reference build/experiment_original --seeds 60 --csv submission/results/reference_940.csv
+```
+
+This runs 11 edge cases plus 940 reference configurations through a virtual mms protocol simulator and compares each one with the repository's strict build. Saved outputs are in `submission/results/`.
+
+## Historical multi-file build (not the submission)
+
+The multi-file build below (`Main.c`, `Mission.c`, `MazeDfs.c`, `PackageInput.c` plus `task1-maze/assignment-task1/`) is kept for the team's module tests. Its CMake `micromouse` target and the command below use **dynamic DFS/BFS switching (`-DMISSION_DYNAMIC=1`), which is deprecated**: the lecturer does not allow it. Compiling `Mission.c` without `MISSION_DYNAMIC` gives the strict two-phase behaviour that `submission/Main.c` reproduces. This build also reads packages from the command line and expects the repository's modified `API.h`.
 
 ```sh
 clang -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 \
@@ -19,7 +45,7 @@ clang -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 \
   MazeDfs.c Mission.c PackageInput.c Main.c -o micromouse
 ```
 
-In CLion, open this repository and build the `micromouse` target. For all tests, configure CMake and run CTest:
+For the module tests, configure CMake and run CTest:
 
 ```sh
 cmake -S . -B build-full
@@ -27,9 +53,7 @@ cmake --build build-full
 ctest --test-dir build-full --output-on-failure
 ```
 
-In mms.app, use this repository as the mouse algorithm directory and the `clang` command above as Build Command. Run Command examples are `./micromouse 1 0 0 1`, `./micromouse --packages-file examples/member1/branching-6.txt`, and `./micromouse --check-input 1 0 0 1`. Coordinate pairs are ordered packages. The instructor has confirmed no formal Move Limit, so normal runs omit `--max-moves`; it remains available for testing. The program writes MMS commands only to stdout and prints its summary to stderr.
-
-See [full mission notes](docs/FullMission.md), [historical Task 1/2 integration notes](docs/Task2.md), and [Member 3's BFS notes](task1-maze/assignment-task1/TASK3_BFS.md). The old Task 2 implementation under `tests/legacy/` remains for regression tests only. Member 1's demo and starter entry points remain in their original directories but are excluded from the formal `micromouse` target.
+See [full mission notes](docs/FullMission.md) (describes the deprecated dynamic mode), [historical Task 1/2 integration notes](docs/Task2.md), and [Member 3's BFS notes](task1-maze/assignment-task1/TASK3_BFS.md). The old Task 2 implementation under `tests/legacy/` remains for regression tests only.
 
 ## Member 1 input and MMS verification
 
