@@ -27,10 +27,10 @@ Tests and raw results:
 
 ```sh
 python3 submission/tests/run_submission_tests.py --api task1-maze/mms-c-master/original \
-  --reference build/experiment_original --seeds 60 --csv submission/results/reference_940.csv
+  --reference build/experiment_original --seeds 60 --csv submission/results/options_940.csv
 ```
 
-This runs 11 edge cases plus 940 reference configurations through a virtual mms protocol simulator and compares each one with the repository's strict build. Saved outputs are in `submission/results/`.
+This runs 11 edge cases plus 940 reference configurations of the submitted (optimised) Main.c through a virtual mms protocol simulator and checks rules and completion. Saved outputs in `submission/results/`: `options_940.csv` and `mms_gui_runs_v8.log` belong to the submitted version; `reference_940.csv`, `run_log.txt` and `mms_gui_runs.log` belong to the earlier fixed-order version (all three `DFS_*` switches at 0; reproduce with `--match-reference --set DFS_LAZY_END=0 --set DFS_STACK_SHORTCUT=0 --set DFS_TARGET_GUIDED=0`). Do not write new runs over `reference_940.csv`.
 
 ## Historical multi-file build (not the submission)
 
