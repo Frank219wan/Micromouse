@@ -9,6 +9,12 @@ official `Main_PickDrop_Template_Student.c` and needs only the simulator's
   while backtracking). DFS stops only on **Condition A** (all packages
   collected and (15,15) visited) or **Condition B** (stack exhausted, all
   reachable cells explored).
+- **Move-saving DFS options (on)**: `DFS_LAZY_END` (stop with Condition B as
+  soon as every reachable cell is explored, no walk back to (0,0)),
+  `DFS_STACK_SHORTCUT` (backtrack straight to a lower stack cell when it is an
+  open neighbour) and `DFS_TARGET_GUIDED` (try the neighbour closest to the
+  next package first). Mean moves on the 940 test cases 545.9 -> 449.2; see
+  `candidates/README.md`. All three at `0` gives the earlier frozen version.
 - **Phase 2, BFS**: Queue over known OPEN edges only, fewest moves first and
   fewest turns as tie-break. Visits the remaining packages in order, then the
   drop-off. No switch back to DFS, no frontier search; no known route means
