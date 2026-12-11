@@ -7,13 +7,15 @@
  * Move-saving DFS options are switched on below (lazy end, stack shortcut,
  * target-guided order); they never switch back and forth between DFS and BFS.
  *
- *   Phase 1  DFS  (explicit Stack + Visited + physical backtracking) builds the
+ *   Phase 1  DFS  (explicit Stack + Visited + stack backtracking) builds the
  *                 2D wall map and collects packages strictly in array order.
  *                 It stops ONLY when
  *                   Condition A: every package is collected AND the drop-off
  *                                (15,15) has been discovered (visited), or
  *                   Condition B: every reachable cell has been explored
- *                                (the stack is exhausted).
+ *                                (no cell on the stack has an unvisited
+ *                                OPEN neighbour; with DFS_LAZY_END 0 this
+ *                                is detected only when the stack is empty).
  *   Phase 2  BFS  (Queue) over known OPEN passages only: fewest moves, ties
  *                 broken by fewest turns. Visits each remaining package in
  *                 order, then the drop-off. BFS never returns to DFS; if no

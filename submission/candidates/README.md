@@ -14,8 +14,8 @@ to DFS; packages collected strictly in `PACKAGES[]` order.
 | Switch | What it does | Rule risk |
 |---|---|---|
 | `DFS_LAZY_END` | Stops DFS with Condition B the moment no stack cell has an unvisited OPEN neighbour (= all reachable cells explored), instead of first walking the rest of the stack back to (0,0). | Very low. The walk-back explores nothing; the protocol simulator confirms Condition B truly holds at every stop. |
-| `DFS_STACK_SHORTCUT` | While backtracking, if a fully explored cell lower in the stack is an OPEN neighbour, step straight to it and pop the cells in between. Uses only the stack, no BFS. | Low to medium. Still stack backtracking, but the path is not the exact reverse of the forward path. |
-| `DFS_TARGET_GUIDED` | Unvisited neighbours tried closest-first (Manhattan) to the next package / drop-off; ties to fewer turns. | Medium. Lecturer has not confirmed DFS may read package positions to order neighbours. |
+| `DFS_STACK_SHORTCUT` | While backtracking, if a fully explored cell lower in the stack is an OPEN neighbour, step straight to it and pop the cells in between. Uses only the stack, no BFS. | Allowed: the lecturer explicitly allowed all three options (reported by Frank, 2026-12-11). |
+| `DFS_TARGET_GUIDED` | Unvisited neighbours tried closest-first (Manhattan) to the next package / drop-off; ties to fewer turns. | Allowed: the lecturer explicitly allowed all three options (reported by Frank, 2026-12-11). |
 
 ## Results
 
