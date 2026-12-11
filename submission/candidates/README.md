@@ -1,9 +1,11 @@
-# Move-saving candidates (not yet submitted)
+# Move-saving options
 
-`Main_options.c` is `submission/Main.c` plus three compile-time switches.
-`submission/Main.c` is **unchanged**. If one option is adopted, copy the file
-over `submission/Main.c` with the chosen switches, and update the report's
-numbers (the report was written for the frozen algorithm).
+**Adopted 2026-12-11:** `submission/Main.c` now has all three switches on
+(1/1/1). Results of that run: `submission/results/options_940.csv`.
+
+`Main_options.c` is the same program with the switches at their first
+candidate setting (1/0/0), kept for comparison. The report's numbers were
+written for the frozen 0/0/0 version and must be updated.
 
 All options keep the strict rules: one DFS phase (explicit Stack, Visited,
 backtracking) that stops only on Condition A or B, then BFS only, never back

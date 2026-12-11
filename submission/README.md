@@ -19,8 +19,8 @@ official `Main_PickDrop_Template_Student.c` and needs only the simulator's
   `turnLeft`, `setColor`, ... are `void`) and with the team's modified one.
 - stdout is left to the simulator; all logs go to stderr.
 - `MAX_MOVES` is only a safety guard (100000) because the tournament has no
-  move limit. `DFS_TARGET_GUIDED` is `0` (fixed N, E, S, W order); set it to
-  `1` only if the lecturer allows target-guided neighbour ordering.
+  move limit. `DFS_TARGET_GUIDED` is `1` (the lecturer only forbids dynamic DFS/BFS
+  switching).
 
 ## mms setup
 
@@ -41,6 +41,7 @@ The runner rewrites the `PACKAGES[]` line per case, compiles `Main.c` with the
 original mms-c `API.c`, and drives it through the real text protocol with
 `mms_protocol_sim.py`. It checks wall crashes, package order, that Condition
 A/B really hold when DFS stops, that every move uses a sensed edge, and that
-the results line matches the simulator. For the reference suite, total moves,
-turns and completion must equal the existing strict build
-(`Mission.c` without `MISSION_DYNAMIC`).
+the results line matches the simulator. For the reference suite every case must
+complete; with `--match-reference --set DFS_LAZY_END=0 --set
+DFS_STACK_SHORTCUT=0 --set DFS_TARGET_GUIDED=0` moves and turns must equal the
+old strict build (`Mission.c` without `MISSION_DYNAMIC`).

@@ -196,14 +196,21 @@ def main():
     parser.add_argument("--main", default=MAIN_C,
                         help="C file to test (default submission/Main.c); any other "
                              "file is checked for completion only, not reference equality")
+    parser.add_argument("--match-reference", action="store_true",
+                        help="require moves/turns equal to the strict repo build "
+                             "(only true with all DFS_* options set to 0)")
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
                         help="override a #define in the tested file (repeatable)")
     args = parser.parse_args()
 
     with tempfile.TemporaryDirectory() as work:
         builder = Builder(args.cc, args.api, work, args.guided, args.main, args.set)
-        if os.path.abspath(args.main) != os.path.abspath(MAIN_C) or args.set:
-            args.guided = True  # behaviour differs from the strict reference by design
+        if not args.match_reference:
+            # Main.c now uses the move-saving DFS options, so it no longer
+            # equals the old strict repo build move for move; check rules
+            # and completion only. --match-reference restores the old check
+            # (e.g. with --set DFS_LAZY_END=0 ... for the frozen version).
+            args.guided = True
         failures = edge_cases(builder)
         if args.reference:
             jobs = reference_cases(args.reference, args.mazes, args.seeds)

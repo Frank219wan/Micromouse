@@ -4,6 +4,8 @@
 
 /*
  * ERA213 Micromouse Pick-and-Drop -- single-file submission (strict two-phase).
+ * Move-saving DFS options are switched on below (lazy end, stack shortcut,
+ * target-guided order); they never switch back and forth between DFS and BFS.
  *
  *   Phase 1  DFS  (explicit Stack + Visited + physical backtracking) builds the
  *                 2D wall map and collects packages strictly in array order.
@@ -33,12 +35,26 @@
 #define MAX_MOVES 100000
 
 /*
- * DFS neighbour order. 0 = fixed North, East, South, West (default; standard
- * DFS). 1 = among unvisited OPEN neighbours, try the one closest (Manhattan)
- * to the current target first. Option 1 is still DFS (same Stack, Visited,
- * backtracking and stop conditions) but keep 0 unless the lecturer allows it.
+ * Move-saving options (candidates; see submission/candidates/README.md).
+ * All of them keep the strict rules: one DFS phase (Stack, Visited,
+ * backtracking) that stops only on Condition A or B, then BFS, never back.
+ *
+ * DFS_LAZY_END       1 = stop DFS with Condition B as soon as no cell on the
+ *                    stack has an unvisited OPEN neighbour, i.e. the moment
+ *                    every reachable cell has been explored. 0 = also walk the
+ *                    rest of the stack back to (0,0) first (explores nothing).
+ * DFS_STACK_SHORTCUT 1 = while backtracking, if a cell further down the stack
+ *                    is an OPEN neighbour of the mouse, step straight to it
+ *                    (pop the cells in between, all fully explored). Uses the
+ *                    stack only; needs DFS_LAZY_END 1.
+ * DFS_TARGET_GUIDED  1 = among unvisited OPEN neighbours, try the one closest
+ *                    (Manhattan) to the next package (or the drop-off) first;
+ *                    ties go to the neighbour needing the fewest turns.
+ *                    0 = fixed North, East, South, West order.
  */
-#define DFS_TARGET_GUIDED 0
+#define DFS_LAZY_END 1
+#define DFS_STACK_SHORTCUT 1
+#define DFS_TARGET_GUIDED 1
 
 typedef struct {
     int x;
@@ -288,7 +304,7 @@ static int choose_direction(void)
     int best = -1;
 #if DFS_TARGET_GUIDED
     Point target = collected < PACKAGE_COUNT ? PACKAGES[collected] : DROP;
-    int best_distance = 0;
+    int best_score = 0;
 #endif
     for (int d = NORTH; d <= WEST; d++) {
         int nx = mouse.x + DX[d];
@@ -296,10 +312,12 @@ static int choose_direction(void)
         if (!can_move(mouse.x, mouse.y, d) || maze[ny][nx].visited) continue;
 #if DFS_TARGET_GUIDED
         {
-            int distance = abs(nx - target.x) + abs(ny - target.y);
-            if (best < 0 || distance < best_distance) {
+            /* Distance first, then the number of 90-degree turns (0, 1 or 2). */
+            int turn = d == heading ? 0 : (d == opposite_of(heading) ? 2 : 1);
+            int score = 4 * (abs(nx - target.x) + abs(ny - target.y)) + turn;
+            if (best < 0 || score < best_score) {
                 best = d;
-                best_distance = distance;
+                best_score = score;
             }
         }
 #else
@@ -307,6 +325,14 @@ static int choose_direction(void)
 #endif
     }
     return best;
+}
+
+/* 1 if cell p has an unvisited neighbour behind a known OPEN edge. */
+static int has_unvisited_neighbour(Point p)
+{
+    for (int d = NORTH; d <= WEST; d++)
+        if (can_move(p.x, p.y, d) && !maze[p.y + DY[d]][p.x + DX[d]].visited) return 1;
+    return 0;
 }
 
 /*
@@ -337,6 +363,33 @@ static int explore(void)
         /* Dead end: pop this cell and physically return to its parent. */
         pop();
         if (stack_empty()) break;
+#if DFS_LAZY_END
+        {
+            /*
+             * Every visited cell has all four edges known, so an unexplored
+             * reachable cell always sits next to a stack cell. If no stack
+             * cell has one, Condition B already holds: walking the rest of
+             * the stack back to (0,0) would explore nothing.
+             */
+            int k = dfs_top - 1;
+            while (k >= 0 && !has_unvisited_neighbour(dfs_stack[k])) k--;
+            if (k < 0) break;
+#if DFS_STACK_SHORTCUT
+            /*
+             * Cells dfs_stack[k+1 .. top-1] are fully explored. If one of
+             * them (or dfs_stack[k]) lower in the stack is an OPEN neighbour,
+             * step to the lowest such cell and pop everything above it.
+             */
+            for (int j = k; j < dfs_top - 1; j++) {
+                if (direction_between(mouse, dfs_stack[j]) >= 0 &&
+                    can_move(mouse.x, mouse.y, direction_between(mouse, dfs_stack[j]))) {
+                    dfs_top = j + 1;
+                    break;
+                }
+            }
+#endif
+        }
+#endif
         d = direction_between(mouse, peek());
         if (d < 0 || !step(d)) return 0;
     }
