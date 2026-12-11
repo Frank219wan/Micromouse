@@ -36,11 +36,16 @@ PACKAGE_LINE = re.compile(r"^static const Point PACKAGES\[\] = \{.*\};$", re.M)
 
 
 class Builder:
-    def __init__(self, cc, api_dir, workdir, guided):
+    def __init__(self, cc, api_dir, workdir, guided, main_c=MAIN_C, settings=()):
         self.cc, self.api_dir, self.workdir = cc, api_dir, workdir
         self.guided = guided
-        with open(MAIN_C) as handle:
+        with open(main_c) as handle:
             self.source = handle.read()
+        for setting in settings:
+            name, value = setting.split("=", 1)
+            pattern = re.compile(rf"^#define {re.escape(name)} \S+$", re.M)
+            assert len(pattern.findall(self.source)) == 1, f"no single #define {name}"
+            self.source = pattern.sub(f"#define {name} {value}", self.source)
         assert len(PACKAGE_LINE.findall(self.source)) == 1
         self.cache = {}
 
@@ -188,10 +193,24 @@ def main():
     parser.add_argument("--csv", help="write one row per reference case to this file")
     parser.add_argument("--guided", action="store_true",
                         help="test the optional DFS_TARGET_GUIDED=1 variant")
+    parser.add_argument("--main", default=MAIN_C,
+                        help="C file to test (default submission/Main.c); any other "
+                             "file is checked for completion only, not reference equality")
+    parser.add_argument("--match-reference", action="store_true",
+                        help="require moves/turns equal to the strict repo build "
+                             "(only true with all DFS_* options set to 0)")
+    parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                        help="override a #define in the tested file (repeatable)")
     args = parser.parse_args()
 
     with tempfile.TemporaryDirectory() as work:
-        builder = Builder(args.cc, args.api, work, args.guided)
+        builder = Builder(args.cc, args.api, work, args.guided, args.main, args.set)
+        if not args.match_reference:
+            # Main.c now uses the move-saving DFS options, so it no longer
+            # equals the old strict repo build move for move; check rules
+            # and completion only. --match-reference restores the old check
+            # (e.g. with --set DFS_LAZY_END=0 ... for the frozen version).
+            args.guided = True
         failures = edge_cases(builder)
         if args.reference:
             jobs = reference_cases(args.reference, args.mazes, args.seeds)

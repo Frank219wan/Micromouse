@@ -9,6 +9,12 @@ official `Main_PickDrop_Template_Student.c` and needs only the simulator's
   while backtracking). DFS stops only on **Condition A** (all packages
   collected and (15,15) visited) or **Condition B** (stack exhausted, all
   reachable cells explored).
+- **Move-saving DFS options (on)**: `DFS_LAZY_END` (stop with Condition B as
+  soon as every reachable cell is explored, no walk back to (0,0)),
+  `DFS_STACK_SHORTCUT` (backtrack straight to a lower stack cell when it is an
+  open neighbour) and `DFS_TARGET_GUIDED` (try the neighbour closest to the
+  next package first). Mean moves on the 940 test cases 545.9 -> 449.2; see
+  `candidates/README.md`. All three at `0` gives the earlier frozen version.
 - **Phase 2, BFS**: Queue over known OPEN edges only, fewest moves first and
   fewest turns as tie-break. Visits the remaining packages in order, then the
   drop-off. No switch back to DFS, no frontier search; no known route means
@@ -19,8 +25,8 @@ official `Main_PickDrop_Template_Student.c` and needs only the simulator's
   `turnLeft`, `setColor`, ... are `void`) and with the team's modified one.
 - stdout is left to the simulator; all logs go to stderr.
 - `MAX_MOVES` is only a safety guard (100000) because the tournament has no
-  move limit. `DFS_TARGET_GUIDED` is `0` (fixed N, E, S, W order); set it to
-  `1` only if the lecturer allows target-guided neighbour ordering.
+  move limit. `DFS_TARGET_GUIDED` is `1` (the lecturer only forbids dynamic DFS/BFS
+  switching).
 
 ## mms setup
 
@@ -41,6 +47,7 @@ The runner rewrites the `PACKAGES[]` line per case, compiles `Main.c` with the
 original mms-c `API.c`, and drives it through the real text protocol with
 `mms_protocol_sim.py`. It checks wall crashes, package order, that Condition
 A/B really hold when DFS stops, that every move uses a sensed edge, and that
-the results line matches the simulator. For the reference suite, total moves,
-turns and completion must equal the existing strict build
-(`Mission.c` without `MISSION_DYNAMIC`).
+the results line matches the simulator. For the reference suite every case must
+complete; with `--match-reference --set DFS_LAZY_END=0 --set
+DFS_STACK_SHORTCUT=0 --set DFS_TARGET_GUIDED=0` moves and turns must equal the
+old strict build (`Mission.c` without `MISSION_DYNAMIC`).
