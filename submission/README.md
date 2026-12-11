@@ -4,11 +4,11 @@
 official `Main_PickDrop_Template_Student.c` and needs only the simulator's
 `API.h` / `API.c`.
 
-- **Phase 1, DFS**: explicit Stack, Visited marks and physical backtracking.
+- **Phase 1, DFS**: explicit Stack, Visited marks and stack backtracking.
   Packages are collected in `PACKAGES[]` order on every cell reached (also
   while backtracking). DFS stops only on **Condition A** (all packages
-  collected and (15,15) visited) or **Condition B** (stack exhausted, all
-  reachable cells explored).
+  collected and (15,15) visited) or **Condition B** (all reachable cells
+  explored: no stack cell has an unvisited OPEN neighbour).
 - **Move-saving DFS options (on)**: `DFS_LAZY_END` (stop with Condition B as
   soon as every reachable cell is explored, no walk back to (0,0)),
   `DFS_STACK_SHORTCUT` (backtrack straight to a lower stack cell when it is an
